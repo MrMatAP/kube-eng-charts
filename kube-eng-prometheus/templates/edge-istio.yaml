@@ -12,11 +12,10 @@ spec:
   - {{ .Values.fqdn }}
   gateways:
   - {{ .Values.cluster.edge.ns }}/prometheus-gw
-  - mesh
   http:
   - route:
     - destination:
-        host: prometheus.{{ .Release.Namespace }}.svc.cluster.local
+        host: prometheus-service.{{ .Release.Namespace }}.svc.cluster.local
         port:
           number: 80
         subset: main
@@ -24,12 +23,12 @@ spec:
 apiVersion: networking.istio.io/v1
 kind: DestinationRule
 metadata:
-  name: prometheus-dst
+  name: prometheus
   labels:
     {{ include "common.labels" . | nindent 4 }}
-    app.kubernetes.io/name: prometheus-dst
+    app.kubernetes.io/name: prometheus
 spec:
-  host: prometheus.{{ .Release.Namespace }}.svc.cluster.local
+  host: prometheus-service.{{ .Release.Namespace }}.svc.cluster.local
   subsets:
   - name: main
     labels:
