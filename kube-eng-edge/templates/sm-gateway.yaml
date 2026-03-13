@@ -1,0 +1,29 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  labels:
+    {{ include "common.labels" . | nindent 4 }}
+    app.kubernetes.io/name: sm-gateway
+    app.kubernetes.io/monitored-by: prometheus
+  name: sm-gateway
+spec:
+  jobLabel: gateway.networking.k8s.io/gateway-name
+  namespaceSelector:
+    matchNames:
+    - {{ .Release.Namespace }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: {{ .Values.cluster.edge.name }}
+      gateway.networking.k8s.io/gateway-class-name: istio
+  endpoints:
+  - honorLabels: false
+    interval: 10s
+    scheme: http
+    port: http-monitoring
+    path: /metrics
+    relabelings:
+    - action: replace
+      replacement: ${1}
+      sourceLabels:
+      - __meta_kubernetes_pod_node_name
+      targetLabel: node
