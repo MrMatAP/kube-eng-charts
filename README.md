@@ -43,6 +43,17 @@ when a dependency changes, because the workflow trusts it.
 A push to `main` publishes all charts and creates a release named after our version. Every push and pull request lints
 and renders every chart (`helm lint`, `helm template`, `kubeconform`).
 
+## License
+
+The charts of this repository are MIT licensed (`LICENSE`). Every chart embeds the upstream chart it wraps, unmodified,
+under that chart's own license. All of them are Apache-2.0. The application that a chart installs can have another
+license: Loki, Mimir and Tempo are AGPL-3.0, but the images are not part of the charts, only referenced by them.
+
+`licenses/dependencies.yaml` records the license and the source of every embedded chart, read from the upstream project
+and not assumed. CI fails for a dependency that is not in it, so check the license of a new dependency and add it.
+`tools/notices.sh` writes `NOTICE.md` and the license texts (`LICENSES/`) into a chart when CI packages it, so every
+published chart carries them.
+
 ## Labels
 
 Every resource of a chart carries the recommended labels of Kubernetes, from the helper `kube-eng.labels` in

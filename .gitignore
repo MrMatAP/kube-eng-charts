@@ -3,3 +3,5 @@ charts/*/*/charts/*.tgz
 .idea/
 .DS_Store
 dist/
+charts/*/*/NOTICE.md
+charts/*/*/LICENSES/

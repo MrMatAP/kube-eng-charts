@@ -1,0 +1,45 @@
+# The license of every chart that a chart of this repository embeds. tools/notices.sh reads this file, and CI fails for a
+# dependency that is not listed. Add an entry when a chart gets a new dependency, after reading its real license.
+cilium:
+  license: Apache-2.0
+  source: https://github.com/cilium/cilium
+traefik:
+  license: Apache-2.0
+  source: https://github.com/traefik/traefik-helm-chart
+base: &istio
+  license: Apache-2.0
+  source: https://github.com/istio/istio
+istiod: *istio
+cni: *istio
+ztunnel: *istio
+gateway: *istio
+cert-manager:
+  license: Apache-2.0
+  source: https://github.com/cert-manager/cert-manager
+trust-manager:
+  license: Apache-2.0
+  source: https://github.com/cert-manager/trust-manager
+alloy:
+  license: Apache-2.0
+  source: https://github.com/grafana/alloy
+grafana-operator:
+  license: Apache-2.0
+  source: https://github.com/grafana/grafana-operator
+kiali-operator:
+  license: Apache-2.0
+  source: https://github.com/kiali/kiali-operator
+kube-prometheus-stack:
+  license: Apache-2.0
+  source: https://github.com/prometheus-community/helm-charts
+loki:
+  license: Apache-2.0
+  source: https://github.com/grafana/loki
+  note: The chart is in production/ of the project, which its LICENSING.md licenses under Apache-2.0. The Loki application is AGPL-3.0 and is not part of the chart.
+mimir-distributed:
+  license: Apache-2.0
+  source: https://github.com/grafana/mimir
+  note: The chart is in operations/ of the project, which ships LICENSE_APACHE2. The Mimir application is AGPL-3.0 and is not part of the chart.
+tempo:
+  license: Apache-2.0
+  source: https://github.com/grafana/helm-charts
+  note: The chart is published from the Apache-2.0 repository of the Grafana Helm charts. The Tempo application is AGPL-3.0 and is not part of the chart.

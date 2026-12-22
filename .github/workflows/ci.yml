@@ -65,6 +65,8 @@ jobs:
         for f in charts/*/*/templates/_helpers.tpl; do
           cmp -s "${f}" charts/base/kube-eng-cilium/templates/_helpers.tpl || { echo "${f} differs from the helpers of kube-eng-cilium" >&2; exit 1; }
         done
+    - name: Check that the license of every dependency is known
+      run: tools/notices.sh check charts/${{ matrix.chart }}
     - name: Set up helm
       uses: azure/setup-helm@v4
     - name: Install kubeconform
@@ -109,6 +111,7 @@ jobs:
           grep -E '^ +repository:' "${dir}/Chart.yaml" | awk '{print $2}' | sort -u \
             | while read -r url; do helm repo add "r$(printf '%s' "${url}" | cksum | cut -d' ' -f1)" "${url}"; done
           helm dependency build "${dir}"
+          tools/notices.sh generate "${dir}"
           # The version is the version of the upstream application, which is the appVersion, then ours. A leading v goes
           upstream="$(yq '.appVersion' "${dir}/Chart.yaml")"
           [ -n "${upstream}" ] && [ "${upstream}" != null ] || { echo "${dir} has no appVersion" >&2; exit 1; }
