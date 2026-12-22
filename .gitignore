@@ -1,0 +1,4 @@
+charts/*/*/charts/*.tgz
+*.tgz
+.idea/
+.DS_Store

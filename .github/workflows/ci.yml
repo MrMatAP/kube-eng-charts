@@ -1,0 +1,47 @@
+# Lint and render every chart on every push and pull request
+name: ci
+
+on:
+  push:
+    branches: ['**']
+    tags-ignore: ['**']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  charts:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        chart:
+          - base/kube-eng-cilium
+          - base/kube-eng-edge
+          - base/kube-eng-istio
+          - base/kube-eng-pki
+          - base/kube-eng-pki-trust
+          - workloads/kube-eng-alloy
+          - workloads/kube-eng-grafana
+          - workloads/kube-eng-kiali
+          - workloads/kube-eng-loki
+          - workloads/kube-eng-mimir
+          - workloads/kube-eng-prometheus
+          - workloads/kube-eng-tempo
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/setup-helm@v4
+      - name: Install kubeconform
+        run: |
+          curl -fsSL https://github.com/yannh/kubeconform/releases/latest/download/kubeconform-linux-amd64.tar.gz \
+            | tar -xz -C /usr/local/bin kubeconform
+      - name: Build the dependencies
+        run: helm dependency build charts/${{ matrix.chart }}
+      - name: Lint
+        run: helm lint charts/${{ matrix.chart }}
+      - name: Render and validate
+        # The CRDs of the platform are not known to kubeconform, so unknown kinds are skipped
+        run: |
+          helm template ci charts/${{ matrix.chart }} \
+            | kubeconform -strict -ignore-missing-schemas -summary

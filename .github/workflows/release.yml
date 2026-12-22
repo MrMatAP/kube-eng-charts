@@ -1,0 +1,36 @@
+# A tag <chart>-v<version>, such as kube-eng-edge-v0.1.0, publishes that chart to ghcr.io as an OCI artifact
+name: release
+
+on:
+  push:
+    tags: ['kube-eng-*-v*']
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/setup-helm@v4
+      - name: Find the chart
+        id: chart
+        run: |
+          tag="${GITHUB_REF_NAME}"
+          name="${tag%-v*}"
+          version="${tag##*-v}"
+          dir="$(ls -d charts/*/"${name}")"
+          [ "$(helm show chart "${dir}" | sed -n 's/^version: //p')" = "${version}" ] \
+            || { echo "The version of ${dir} is not ${version}" >&2; exit 1; }
+          echo "dir=${dir}" >> "${GITHUB_OUTPUT}"
+          echo "version=${version}" >> "${GITHUB_OUTPUT}"
+      - name: Build, package and push
+        env:
+          REGISTRY: ghcr.io/${{ github.repository_owner }}/kube-eng-charts
+        run: |
+          helm dependency build "${{ steps.chart.outputs.dir }}"
+          helm package "${{ steps.chart.outputs.dir }}" --destination dist
+          echo "${{ secrets.GITHUB_TOKEN }}" | helm registry login ghcr.io --username "${{ github.actor }}" --password-stdin
+          helm push dist/*.tgz "oci://${REGISTRY}"

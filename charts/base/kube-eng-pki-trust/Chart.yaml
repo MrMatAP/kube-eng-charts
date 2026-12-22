@@ -1,27 +1,27 @@
 apiVersion: v2
-name: kube-eng-grafana
-version: 0.0.0
-description: A Helm chart for Grafana within a kube-eng cluster
+name: kube-eng-pki-trust
+version: 0.1.0
+description: A Helm chart for PKI Trust within a kube-eng cluster
 type: application
 keywords:
 - kube-eng
-- grafana
+- trust-manager
 sources:
 - https://github.com/MrMatAP/kube-eng
 maintainers:
 - name: MrMatAP
   email: imfeldma@gmail.com
   url: https://github.com/MrMatAP
-appVersion: "v5.25.0"
+appVersion: "v0.24.0"
 annotations:
-  org.opencontainers.image.title: kube-eng-grafana
-  org.opencontainers.image.description: A customised Helm chart wrapping Grafana in Kube-Eng clusters
+  org.opencontainers.image.title: kube-eng-pki-trust
+  org.opencontainers.image.description: A customised Helm chart for managing PKI trust in Kube-Eng clusters
   org.opencontainers.image.source: https://github.com/MrMatAP/kube-eng
   org.opencontainers.image.licenses: "MIT, Apache-2.0"
   org.opencontainers.image.authors: "MrMat <imfeldma@gmail.com>"
   org.opencontainers.image.vendor: "The MrMat Organisation"
 dependencies:
-- name: grafana-operator
-  version: 5.25.0
-  repository: https://grafana.github.io/helm-charts
-  alias: operator
+- name: trust-manager
+  version: v0.24.0
+  repository: https://charts.jetstack.io
+  alias: trust-manager
