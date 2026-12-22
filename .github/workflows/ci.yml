@@ -117,7 +117,15 @@ jobs:
         # An OCI reference must be lower case, the name of the owner is not
         owner="$(printf '%s' "${GITHUB_REPOSITORY_OWNER}" | tr '[:upper:]' '[:lower:]')"
         registry="ghcr.io/${owner}/kube-eng-charts"
-        for chart in dist/*.tgz; do helm push "${chart}" "oci://${registry}"; done
+        # ghcr.io sometimes answers "not found" when helm tags a manifest it has just accepted. The upload is then
+        # complete and only the tag is missing, so pushing the same archive again works
+        for chart in dist/*.tgz; do
+          for attempt in 1 2 3 4 5; do
+            helm push "${chart}" "oci://${registry}" && break
+            [ "${attempt}" -lt 5 ] || { echo "Could not push ${chart}" >&2; exit 1; }
+            sleep $((attempt * 5))
+          done
+        done
 
   # The release job only executes when pushing to the main branch
   release:
