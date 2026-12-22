@@ -7,7 +7,7 @@ keywords:
 - kube-eng
 - tempo
 sources:
-- https://github.com/MrMatAP/kube-eng
+- https://github.com/MrMatAP/kube-eng-charts
 maintainers:
 - name: MrMatAP
   email: imfeldma@gmail.com
@@ -17,7 +17,7 @@ annotations:
   kube-eng.io/component: observability
   org.opencontainers.image.title: kube-eng-tempo
   org.opencontainers.image.description: A customised Helm chart wrapping Grafana Tempo in Kube-Eng clusters
-  org.opencontainers.image.source: https://github.com/MrMatAP/kube-eng
+  org.opencontainers.image.source: https://github.com/MrMatAP/kube-eng-charts
   org.opencontainers.image.licenses: "MIT, Apache-2.0"
   org.opencontainers.image.authors: "MrMat <imfeldma@gmail.com>"
   org.opencontainers.image.vendor: "The MrMat Organisation"
