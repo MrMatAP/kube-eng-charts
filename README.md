@@ -1,7 +1,7 @@
 # kube-eng-charts
 
-Helm charts for the platform of a [kube-eng](https://github.com/MrMatAP/kube-eng) cluster, versioned and released one
-by one. Each chart wraps an upstream chart (Cilium, Istio, cert-manager, Grafana, Loki, ...) and adds what a cluster
+Helm charts for the platform of a [kube-eng](https://github.com/MrMatAP/kube-eng) cluster, versioned and released together.
+Each chart wraps an upstream chart (Cilium, Istio, cert-manager, Grafana, Loki, ...) and adds what a cluster
 needs on top of it. The charts are generic: nothing in a default names a host, a domain or a service of one network.
 Everything specific is a value.
 
@@ -23,15 +23,25 @@ cluster name they are given, they never fix one.
 The charts are OCI artifacts in `ghcr.io/mrmatap/kube-eng-charts`:
 
 ```bash
-helm upgrade --install edge oci://ghcr.io/mrmatap/kube-eng-charts/kube-eng-edge --version 0.1.0 --namespace edge --values values.yaml
+helm upgrade --install edge oci://ghcr.io/mrmatap/kube-eng-charts/kube-eng-edge --version <version> --namespace edge --values values.yaml
 ```
 
 ## Release
 
-The version of a chart is the `version` in its `Chart.yaml`. To release one, raise it and tag the commit
-`<chart>-v<version>`, for example `kube-eng-edge-v0.2.0`. The `release` workflow checks that the tag matches the
-`Chart.yaml`, builds the dependencies, packages the chart and pushes it. Every push and pull request lints and renders
-every chart (`helm lint`, `helm template`, `kubeconform`).
+Our version is `MAJOR.MINOR.<run number>`, as in `kube-eng`. `MAJOR` and `MINOR` are the inputs of the versioning step
+in `.github/workflows/ci.yml`, and the run number is the third part. Anywhere but on `main` it carries the suffix
+`-dev0`.
+
+A chart is published as `<upstream version>-kube-eng.<our version>`, for example `1.20.1-kube-eng.0.1.57`. The upstream
+version is the `appVersion` of its `Chart.yaml`, without a leading `v`, which is the version of the upstream
+application and not of its Helm chart or its operator (Grafana, not grafana-operator; Prometheus, not the operator
+of kube-prometheus-stack; Traefik, not its chart). SemVer compares the upstream version first and our version after it, so a
+newer upstream version always sorts higher. It is a pre-release, so pin it exactly: version ranges and `helm search`
+skip it unless asked. The `version` in a `Chart.yaml` is a placeholder (`0.0.0`), and `appVersion` is kept up to date by hand
+when a dependency changes, because the workflow trusts it.
+
+A push to `main` publishes all charts and creates a release named after our version. Every push and pull request lints
+and renders every chart (`helm lint`, `helm template`, `kubeconform`).
 
 ## Develop
 
