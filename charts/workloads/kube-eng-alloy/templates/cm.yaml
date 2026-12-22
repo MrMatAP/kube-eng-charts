@@ -423,19 +423,22 @@ data:
         regex         = "{{ .Values.metrics.targets.certManagerNs }}"
         action        = "keep"
       }
+      // Matched by name and not by instance, because the instance is the name of the Helm release, which is not
+      // cert-manager when the chart is installed as a part of a larger platform. The port is named
+      // http-metrics by the upstream chart since v1.15 and tcp-prometheus-servicemonitor before that.
       rule {
         source_labels = ["__meta_kubernetes_service_label_app_kubernetes_io_component"]
         regex         = "controller"
         action        = "keep"
       }
       rule {
-        source_labels = ["__meta_kubernetes_service_label_app_kubernetes_io_instance"]
+        source_labels = ["__meta_kubernetes_service_label_app_kubernetes_io_name"]
         regex         = "cert-manager"
         action        = "keep"
       }
       rule {
         source_labels = ["__meta_kubernetes_endpoint_port_name"]
-        regex         = "tcp-prometheus-servicemonitor"
+        regex         = "http-metrics|tcp-prometheus-servicemonitor"
         action        = "keep"
       }
     }
@@ -460,8 +463,8 @@ data:
         action        = "keep"
       }
       rule {
-        source_labels = ["__meta_kubernetes_service_label_app_kubernetes_io_instance"]
-        regex         = "cert-manager"
+        source_labels = ["__meta_kubernetes_service_label_app_kubernetes_io_name"]
+        regex         = "webhook"
         action        = "keep"
       }
       rule {
@@ -478,28 +481,29 @@ data:
       scrape_interval = "10s"
     }
 
-    // --- Edge gateway (sm-edge-gw.yaml) -- only matches when the gateway is
-    // an Istio Gateway API resource, same as the ServiceMonitor it replicates.
+    // --- Edge gateway. The Service of the gateway publishes only the status port, not the metrics port of its
+    // proxy, so the pods are discovered instead. Istio serves the merged metrics of the proxy on the container port
+    // named metrics (15020) under /stats/prometheus. The gateway pod is told apart by the label that the Gateway API
+    // controller sets with the name of the Gateway.
+    discovery.kubernetes "metrics_pods" {
+      role = "pod"
+    }
+
     discovery.relabel "edge_gateway" {
-      targets = discovery.kubernetes.endpoints.targets
+      targets = discovery.kubernetes.metrics_pods.targets
       rule {
         source_labels = ["__meta_kubernetes_namespace"]
         regex         = "{{ .Values.metrics.targets.edgeNs }}"
         action        = "keep"
       }
       rule {
-        source_labels = ["__meta_kubernetes_service_label_app_kubernetes_io_name"]
+        source_labels = ["__meta_kubernetes_pod_label_gateway_networking_k8s_io_gateway_name"]
         regex         = "{{ .Values.metrics.targets.edgeGatewayName }}"
         action        = "keep"
       }
       rule {
-        source_labels = ["__meta_kubernetes_service_label_gateway_networking_k8s_io_gateway_class_name"]
-        regex         = "istio"
-        action        = "keep"
-      }
-      rule {
-        source_labels = ["__meta_kubernetes_endpoint_port_name"]
-        regex         = "http-monitoring"
+        source_labels = ["__meta_kubernetes_pod_container_port_name"]
+        regex         = "metrics"
         action        = "keep"
       }
     }
@@ -508,6 +512,7 @@ data:
       targets         = discovery.relabel.edge_gateway.output
       forward_to      = [prometheus.remote_write.kube_eng_metrics.receiver]
       job_name        = "edge-gateway"
+      metrics_path    = "/stats/prometheus"
       scrape_interval = "10s"
     }
 
