@@ -10,6 +10,12 @@ cluster:
       ns: edge
       section: alloy
 
+# Renders a ServiceMonitor CR (templates/sm-alloy.yaml), which requires the
+# monitoring.coreos.com CRDs to already exist -- install fails outright
+# otherwise. Off by default, like the other charts (see docs/adr/0005).
+serviceMonitor:
+  enabled: false
+
 # Pod log forwarding to Loki (see templates/cm.yaml). Off by default so the
 # chart renders standalone without assuming Loki exists; stack_apply.yml
 # switches this on (and supplies the real push URL) when stack.alloy.logs.enabled.
