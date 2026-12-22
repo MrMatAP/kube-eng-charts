@@ -15,7 +15,7 @@ tempo:
   extraVolumes:
   - name: ca-trust
     configMap:
-      name: mrmat-ca-trust
+      name: kube-eng-ca-trust
   tempo:
     reportingEnabled: false
     metricsGenerator:
@@ -23,7 +23,7 @@ tempo:
       remoteWriteUrl: "http://prometheus.prometheus.svc.cluster.local:9090/api/v1/write"
     extraVolumeMounts:
     - name: ca-trust
-      mountPath: /opt/mrmat/ca
+      mountPath: /opt/kube-eng/ca
       readOnly: true
     storage:
       trace:
@@ -37,7 +37,7 @@ tempo:
           region: us-east-1
           insecure: false
           tls_insecure_skip_verify: false
-          tls_ca_path: /opt/mrmat/ca/truststore.pem
+          tls_ca_path: /opt/kube-eng/ca/truststore.pem
   # Renders a ServiceMonitor CR, which requires the monitoring.coreos.com
   # CRDs to already exist -- install fails outright otherwise. Off by
   # default so the chart renders standalone without assuming they're

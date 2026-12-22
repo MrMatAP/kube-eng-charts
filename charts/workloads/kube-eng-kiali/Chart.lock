@@ -1,6 +1,6 @@
 dependencies:
 - name: kiali-operator
   repository: https://kiali.org/helm-charts
-  version: 2.31.0
-digest: sha256:cf71cc2245813dfc2b317642396d5af78ad4d99e17ee7bb8d7d1199e803ee7ce
-generated: "2026-09-05T13:41:30.709684+02:00"
+  version: 2.36.1
+digest: sha256:d52abfedaed5c40843adbe6d94c2bf5e995061a33b5e94561d2150b4239d5ced
+generated: "2026-12-22T12:44:09.808737+01:00"

@@ -12,7 +12,7 @@ maintainers:
 - name: MrMatAP
   email: imfeldma@gmail.com
   url: https://github.com/MrMatAP
-appVersion: "v0.24.0"
+appVersion: "v0.26.0"
 annotations:
   org.opencontainers.image.title: kube-eng-pki-trust
   org.opencontainers.image.description: A customised Helm chart for managing PKI trust in Kube-Eng clusters
@@ -22,6 +22,6 @@ annotations:
   org.opencontainers.image.vendor: "The MrMat Organisation"
 dependencies:
 - name: trust-manager
-  version: v0.24.0
+  version: v0.26.0
   repository: https://charts.jetstack.io
   alias: trust-manager

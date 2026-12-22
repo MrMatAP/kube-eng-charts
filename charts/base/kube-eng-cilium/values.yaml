@@ -17,6 +17,10 @@ cluster:
 cilium:
   cni:
     exclusive: false
+  # Istio, in sidecar and in ambient mode, needs the load balancing of sockets to stay out of the pods. Without it the
+  # redirection of traffic into the mesh does not work next to the replacement of kube-proxy
+  socketLB:
+    hostNamespaceOnly: true
   rollOutCiliumPods: true
   hubble:
     enabled: false

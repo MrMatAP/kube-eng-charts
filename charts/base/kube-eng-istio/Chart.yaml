@@ -12,7 +12,7 @@ maintainers:
 - name: MrMatAP
   email: imfeldma@gmail.com
   url: https://github.com/MrMatAP
-appVersion: "1.30.4"
+appVersion: "1.32.2"
 annotations:
   org.opencontainers.image.title: kube-eng-istio
   org.opencontainers.image.description: A customised Helm chart wrapping Istio in Kube-Eng clusters
@@ -22,25 +22,25 @@ annotations:
   org.opencontainers.image.vendor: "The MrMat Organisation"
 dependencies:
 - name: base
-  repository: https://istio-release.storage.googleapis.com/charts
-  version: 1.30.4
+  repository: https://blob.istio.io/istio-release/charts
+  version: 1.32.2
   alias: overrides_base
 - name: istiod
-  repository: https://istio-release.storage.googleapis.com/charts
-  version: 1.30.4
+  repository: https://blob.istio.io/istio-release/charts
+  version: 1.32.2
   alias: overrides_istiod
 - name: cni
-  repository: https://istio-release.storage.googleapis.com/charts
-  version: 1.30.4
+  repository: https://blob.istio.io/istio-release/charts
+  version: 1.32.2
   alias: overrides_cni
   condition: ambient
 - name: ztunnel
-  repository: https://istio-release.storage.googleapis.com/charts
-  version: 1.30.4
+  repository: https://blob.istio.io/istio-release/charts
+  version: 1.32.2
   alias: overrides_ztunnel
   condition: ambient
 - name: gateway
-  repository: https://istio-release.storage.googleapis.com/charts
-  version: 1.30.4
+  repository: https://blob.istio.io/istio-release/charts
+  version: 1.32.2
   alias: overrides_gateway
   condition: classic_gateway

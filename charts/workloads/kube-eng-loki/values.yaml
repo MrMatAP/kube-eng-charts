@@ -26,10 +26,10 @@ loki:
     extraVolumes:
     - name: ca-trust
       configMap:
-        name: mrmat-ca-trust
+        name: kube-eng-ca-trust
     extraVolumeMounts:
     - name: ca-trust
-      mountPath: /opt/mrmat/ca
+      mountPath: /opt/kube-eng/ca
       readOnly: true
 
   # Distributed (microservices) mode -- the modern equivalent of the old,
@@ -56,7 +56,7 @@ loki:
         # common.storage.s3 -- baking placeholder values in here is
         # pointless, they're always overridden.
         http_config:
-          ca_file: /opt/mrmat/ca/truststore.pem
+          ca_file: /opt/kube-eng/ca/truststore.pem
     schemaConfig:
       configs:
       - from: 2024-04-01

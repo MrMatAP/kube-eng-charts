@@ -19,10 +19,10 @@ mimir:
     extraVolumes:
     - name: ca-trust
       configMap:
-        name: mrmat-ca-trust
+        name: kube-eng-ca-trust
     extraVolumeMounts:
     - name: ca-trust
-      mountPath: /opt/mrmat/ca
+      mountPath: /opt/kube-eng/ca
       readOnly: true
 
   # Smallest viable footprint for a local cluster: a single, non-zone-aware
@@ -107,7 +107,7 @@ mimir:
           backend: s3
           s3:
             http:
-              tls_ca_path: /opt/mrmat/ca/truststore.pem
+              tls_ca_path: /opt/kube-eng/ca/truststore.pem
       blocks_storage:
         s3:
           bucket_name: mimir-blocks
@@ -116,4 +116,4 @@ mimir:
           # redeclare this too rather than rely on it being inherited from
           # common.storage.s3.http.
           http:
-            tls_ca_path: /opt/mrmat/ca/truststore.pem
+            tls_ca_path: /opt/kube-eng/ca/truststore.pem

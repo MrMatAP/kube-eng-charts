@@ -28,7 +28,7 @@ spec:
               name: dashboard-provisioning-config
           - name: ca-trust
             configMap:
-              name: mrmat-ca-trust
+              name: kube-eng-ca-trust
           containers:
             - name: grafana
               volumeMounts:
@@ -36,7 +36,7 @@ spec:
                 name: dashboard-provisioning-config
               - mountPath: /var/lib/grafana/dashboards
                 name: dashboards
-              - mountPath: /opt/mrmat
+              - mountPath: /opt/kube-eng
                 name: ca-trust
                 readOnly: true
               env:
@@ -87,7 +87,7 @@ spec:
       root_url: {{ .Values.integration.rootUrl }}
       min_tls_version: TLS1.3
     database:
-      ca_cert_path: /opt/mrmat/truststore.pem
+      ca_cert_path: /opt/kube-eng/truststore.pem
       type: {{ .Values.integration.database.kind }}
       {{- if eq .Values.integration.database.kind "postgres" }}
       host: "{{ .Values.integration.database.host }}:{{ .Values.integration.database.port }}"
@@ -100,7 +100,7 @@ spec:
       disable_login_form: "true"
     auth.generic_oauth:
       enabled: "true"
-      tls_client_ca: /opt/mrmat/truststore.pem
+      tls_client_ca: /opt/kube-eng/truststore.pem
       use_pkce: "true"
       allow_sign_up: "true"
       name: "Kube Eng :: IdP"

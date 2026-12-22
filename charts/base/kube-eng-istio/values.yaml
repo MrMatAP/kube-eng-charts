@@ -9,6 +9,10 @@ monitoring:
 overrides_istiod:
   defaultRevision: default
   profile: ambient
+  pilot:
+    env:
+      # The clusters of kube-eng are dual stack. istiod then hands out the IPv6 addresses of the pods as well
+      ISTIO_DUAL_STACK: "true"
 
 overrides_cni:
   profile: ambient

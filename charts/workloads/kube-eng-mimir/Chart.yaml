@@ -12,7 +12,7 @@ maintainers:
 - name: MrMatAP
   email: imfeldma@gmail.com
   url: https://github.com/MrMatAP
-appVersion: "3.2.0"
+appVersion: "3.2.7"
 annotations:
   org.opencontainers.image.title: kube-eng-mimir
   org.opencontainers.image.description: A customised Helm chart wrapping Grafana Mimir in Kube-Eng clusters
@@ -22,6 +22,6 @@ annotations:
   org.opencontainers.image.vendor: "The MrMat Organisation"
 dependencies:
 - name: mimir-distributed
-  version: 6.2.0
+  version: 6.2.3
   repository: https://grafana.github.io/helm-charts
   alias: mimir
