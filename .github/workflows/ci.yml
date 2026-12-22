@@ -96,7 +96,6 @@ jobs:
       packages: write
     env:
       MRMAT_VERSION: ${{ needs.prep.outputs.version }}
-      REGISTRY: ghcr.io/${{ github.repository_owner }}/kube-eng-charts
     steps:
     - name: Checkout out our code
       uses: actions/checkout@v5.0.0
@@ -115,7 +114,10 @@ jobs:
           [ -n "${upstream}" ] && [ "${upstream}" != null ] || { echo "${dir} has no appVersion" >&2; exit 1; }
           helm package "${dir}" --version "${upstream#v}-kube-eng.${MRMAT_VERSION}" --destination dist
         done
-        for chart in dist/*.tgz; do helm push "${chart}" "oci://${REGISTRY}"; done
+        # An OCI reference must be lower case, the name of the owner is not
+        owner="$(printf '%s' "${GITHUB_REPOSITORY_OWNER}" | tr '[:upper:]' '[:lower:]')"
+        registry="ghcr.io/${owner}/kube-eng-charts"
+        for chart in dist/*.tgz; do helm push "${chart}" "oci://${registry}"; done
 
   # The release job only executes when pushing to the main branch
   release:
