@@ -5,7 +5,7 @@ kind: GRPCRoute
 metadata:
   name: tempo-grpc
   labels:
-    {{ include "common.labels" . | nindent 4 }}
+    {{ include "kube-eng.labels" . | nindent 4 }}
 spec:
   parentRefs:
   - name: {{ .Values.cluster.edge.gateway.name }}

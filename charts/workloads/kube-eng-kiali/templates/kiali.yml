@@ -3,8 +3,7 @@ kind: Kiali
 metadata:
   name: kiali
   labels:
-    {{ include "common.labels" . | nindent 4 }}
-    app.kubernetes.io/name: kiali
+    {{ include "kube-eng.labels" . | nindent 4 }}
 spec:
   auth:
     strategy: "openid"

@@ -3,7 +3,7 @@ kind: ServiceMonitor
 metadata:
   name: sm-alloy
   labels:
-    {{ include "common.labels" . | nindent 4 }}
+    {{ include "kube-eng.labels" . | nindent 4 }}
     app.kubernetes.io/monitored-by: prometheus
 spec:
   endpoints:

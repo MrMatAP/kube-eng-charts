@@ -4,8 +4,7 @@ kind: ClusterRole
 metadata:
   name: dashboard-sidecar-role
   labels:
-    {{ include "common.labels" . | nindent 4 }}
-    app.kubernetes.io/name: dashboard-sidecar-role
+    {{ include "kube-eng.labels" . | nindent 4 }}
 rules:
 - apiGroups: [""]
   resources: ["configmaps"]

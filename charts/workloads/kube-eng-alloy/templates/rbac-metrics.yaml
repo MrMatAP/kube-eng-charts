@@ -4,7 +4,7 @@ kind: ClusterRole
 metadata:
   name: alloy-metrics
   labels:
-    {{ include "common.labels" . | nindent 4 }}
+    {{ include "kube-eng.labels" . | nindent 4 }}
 rules:
   # Required by the discovery.kubernetes{role="endpoints"} and role="node"
   # components in templates/cm.yaml. No monitoring.coreos.com permissions --
@@ -19,7 +19,7 @@ kind: ClusterRoleBinding
 metadata:
   name: alloy-metrics
   labels:
-    {{ include "common.labels" . | nindent 4 }}
+    {{ include "kube-eng.labels" . | nindent 4 }}
 roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: ClusterRole

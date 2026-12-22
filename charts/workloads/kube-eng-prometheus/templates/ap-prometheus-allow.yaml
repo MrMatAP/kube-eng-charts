@@ -2,8 +2,7 @@ apiVersion: security.istio.io/v1
 kind: AuthorizationPolicy
 metadata:
   labels:
-    {{ include "common.labels" . | nindent 4 }}
-    app.kubernetes.io/name: ap-prometheus-allow
+    {{ include "kube-eng.labels" . | nindent 4 }}
   name: ap-prometheus-allow
 spec:
   action: ALLOW

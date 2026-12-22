@@ -2,7 +2,7 @@ apiVersion: security.istio.io/v1
 kind: AuthorizationPolicy
 metadata:
   labels:
-    {{ include "common.labels" . | nindent 4 }}
+    {{ include "kube-eng.labels" . | nindent 4 }}
   name: ap-loki-allow
 spec:
   action: ALLOW

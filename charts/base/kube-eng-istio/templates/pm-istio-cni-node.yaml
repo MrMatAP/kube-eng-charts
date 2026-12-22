@@ -3,8 +3,7 @@ apiVersion: monitoring.coreos.com/v1
 kind: PodMonitor
 metadata:
   labels:
-    {{ include "common.labels" . | nindent 4 }}
-    app.kubernetes.io/name: pm-istio-cni-node
+    {{ include "kube-eng.labels" . | nindent 4 }}
     app.kubernetes.io/monitored-by: prometheus
   name: pm-istio-cni-node
 spec:

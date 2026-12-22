@@ -2,8 +2,7 @@ apiVersion: gateway.networking.k8s.io/v1
 kind: Gateway
 metadata:
   labels:
-    {{ include "common.labels" . | nindent 4 }}
-    app.kubernetes.io/name: waypoint
+    {{ include "kube-eng.labels" . | nindent 4 }}
   name: wp-grafana
 spec:
   gatewayClassName: istio-waypoint

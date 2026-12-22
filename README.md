@@ -43,6 +43,15 @@ when a dependency changes, because the workflow trusts it.
 A push to `main` publishes all charts and creates a release named after our version. Every push and pull request lints
 and renders every chart (`helm lint`, `helm template`, `kubeconform`).
 
+## Labels
+
+Every resource of a chart carries the recommended labels of Kubernetes, from the helper `kube-eng.labels` in
+`templates/_helpers.tpl`: `app.kubernetes.io/name` (the application, for example `loki`, the same on every resource of the
+chart), `instance` (the release), `version` (the `appVersion`), `part-of` (`kube-eng`), `managed-by` and `helm.sh/chart`.
+The legacy labels `app` and `version` stay because Istio and Kiali read them. What a resource is for is in its kind and
+name, not in a label. The labels carry versions, so they never go into a selector. The helper file is the same in every
+chart and CI checks that, so change it in all of them.
+
 ## Develop
 
 ```bash

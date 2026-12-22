@@ -4,8 +4,7 @@ kind: GrafanaDatasource
 metadata:
   name: datasource-prometheus
   labels:
-    {{ include "common.labels" . | nindent 4 }}
-    app.kubernetes.io/name: datasource-prometheus
+    {{ include "kube-eng.labels" . | nindent 4 }}
 spec:
   instanceSelector:
     matchLabels:

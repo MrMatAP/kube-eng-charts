@@ -14,6 +14,7 @@ maintainers:
   url: https://github.com/MrMatAP
 appVersion: "3.14.0"
 annotations:
+  kube-eng.io/component: observability
   org.opencontainers.image.title: kube-eng-prometheus
   org.opencontainers.image.description: A customised Helm chart wrapping Prometheus in Kube-Eng clusters
   org.opencontainers.image.source: https://github.com/MrMatAP/kube-eng

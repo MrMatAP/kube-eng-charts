@@ -4,8 +4,7 @@ kind: GrafanaDatasource
 metadata:
   name: datasource-loki
   labels:
-    {{ include "common.labels" . | nindent 4 }}
-    app.kubernetes.io/name: datasource-loki
+    {{ include "kube-eng.labels" . | nindent 4 }}
 spec:
   instanceSelector:
     matchLabels:

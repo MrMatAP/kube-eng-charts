@@ -2,8 +2,7 @@ apiVersion: monitoring.coreos.com/v1
 kind: ServiceMonitor
 metadata:
   labels:
-    {{ include "common.labels" . | nindent 4 }}
-    app.kubernetes.io/name: sm-cert-manager
+    {{ include "kube-eng.labels" . | nindent 4 }}
     app.kubernetes.io/monitored-by: prometheus
   name: sm-cert-manager
 spec:

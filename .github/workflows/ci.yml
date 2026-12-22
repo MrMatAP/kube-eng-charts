@@ -60,6 +60,11 @@ jobs:
     steps:
     - name: Checkout out our code
       uses: actions/checkout@v5.0.0
+    - name: Check that the helpers are the same in every chart
+      run: |
+        for f in charts/*/*/templates/_helpers.tpl; do
+          cmp -s "${f}" charts/base/kube-eng-cilium/templates/_helpers.tpl || { echo "${f} differs from the helpers of kube-eng-cilium" >&2; exit 1; }
+        done
     - name: Set up helm
       uses: azure/setup-helm@v4
     - name: Install kubeconform

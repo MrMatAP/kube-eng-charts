@@ -4,8 +4,7 @@ kind: ConfigMap
 metadata:
   name: dashboard-provisioning-config
   labels:
-    {{ include "common.labels" . | nindent 4 }}
-    app.kubernetes.io/name: dashboard-provisioning-config
+    {{ include "kube-eng.labels" . | nindent 4 }}
 data:
   provisioning.yaml: |-
     apiVersion: 1

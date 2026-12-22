@@ -4,8 +4,7 @@ apiVersion: rbac.authorization.k8s.io/v1
 metadata:
   name: dashboard-sidecar-rolebinding
   labels:
-    {{ include "common.labels" . | nindent 4 }}
-    app.kubernetes.io/name: dashboard-sidecar-rolebinding
+    {{ include "kube-eng.labels" . | nindent 4 }}
 roleRef:
   kind: ClusterRole
   name: dashboard-sidecar-role

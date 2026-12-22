@@ -5,7 +5,7 @@ apiVersion: v1
 kind: ServiceAccount
 metadata:
   labels:
-    {{ include "common.labels" . | nindent 4 }}
+    {{ include "kube-eng.labels" . | nindent 4 }}
     install.operator.istio.io/owning-resource: unknown
     istio: ingressgateway
     istio.io/rev: default
@@ -17,7 +17,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   labels:
-    {{ include "common.labels" . | nindent 4 }}
+    {{ include "kube-eng.labels" . | nindent 4 }}
     install.operator.istio.io/owning-resource: unknown
     istio: ingressgateway
     istio.io/rev: default
@@ -42,7 +42,7 @@ spec:
         prometheus.io/scrape: "true"
         sidecar.istio.io/inject: "false"
       labels:
-        {{ include "common.labels" . | nindent 4 }}
+        {{ include "kube-eng.labels" . | nindent 4 }}
         install.operator.istio.io/owning-resource: unknown
         istio: ingressgateway
         istio.io/rev: default
@@ -234,7 +234,7 @@ apiVersion: policy/v1
 kind: PodDisruptionBudget
 metadata:
   labels:
-    {{ include "common.labels" . | nindent 4 }}
+    {{ include "kube-eng.labels" . | nindent 4 }}
     install.operator.istio.io/owning-resource: unknown
     istio: ingressgateway
     istio.io/rev: default
@@ -252,7 +252,7 @@ apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
 metadata:
   labels:
-    {{ include "common.labels" . | nindent 4 }}
+    {{ include "kube-eng.labels" . | nindent 4 }}
     install.operator.istio.io/owning-resource: unknown
     istio: ingressgateway
     istio.io/rev: default
@@ -273,7 +273,7 @@ apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
 metadata:
   labels:
-    {{ include "common.labels" . | nindent 4 }}
+    {{ include "kube-eng.labels" . | nindent 4 }}
     install.operator.istio.io/owning-resource: unknown
     istio: ingressgateway
     istio.io/rev: default
@@ -292,7 +292,7 @@ apiVersion: v1
 kind: Service
 metadata:
   labels:
-    {{ include "common.labels" . | nindent 4 }}
+    {{ include "kube-eng.labels" . | nindent 4 }}
     install.operator.istio.io/owning-resource: unknown
     istio: ingressgateway
     istio.io/rev: default
@@ -328,7 +328,7 @@ kind: Certificate
 metadata:
   name: crt-prometheus
   labels:
-    {{ include "common.labels" . | nindent 4 }}
+    {{ include "kube-eng.labels" . | nindent 4 }}
 spec:
   secretName: crt-prometheus
   privateKey:
@@ -348,7 +348,7 @@ kind: Gateway
 metadata:
   name: gw-prometheus
   labels:
-    {{ include "common.labels" . | nindent 4 }}
+    {{ include "kube-eng.labels" . | nindent 4 }}
 spec:
   selector:
     app.kubernetes.io/name: edge
@@ -381,7 +381,7 @@ kind: Certificate
 metadata:
   name: crt-alloy
   labels:
-    {{ include "common.labels" . | nindent 4 }}
+    {{ include "kube-eng.labels" . | nindent 4 }}
 spec:
   secretName: crt-alloy
   privateKey:
@@ -401,7 +401,7 @@ kind: Gateway
 metadata:
   name: gw-alloy
   labels:
-    {{ include "common.labels" . | nindent 4 }}
+    {{ include "kube-eng.labels" . | nindent 4 }}
 spec:
   selector:
     app.kubernetes.io/name: edge
@@ -434,7 +434,7 @@ kind: Certificate
 metadata:
   name: crt-tempo
   labels:
-    {{ include "common.labels" . | nindent 4 }}
+    {{ include "kube-eng.labels" . | nindent 4 }}
 spec:
   secretName: crt-tempo
   privateKey:
@@ -454,7 +454,7 @@ kind: Gateway
 metadata:
   name: gw-tempo
   labels:
-    {{ include "common.labels" . | nindent 4 }}
+    {{ include "kube-eng.labels" . | nindent 4 }}
 spec:
   selector:
     app.kubernetes.io/name: edge
@@ -488,7 +488,7 @@ kind: Certificate
 metadata:
   name: crt-grafana
   labels:
-    {{ include "common.labels" . | nindent 4 }}
+    {{ include "kube-eng.labels" . | nindent 4 }}
 spec:
   secretName: crt-grafana
   privateKey:
@@ -508,7 +508,7 @@ kind: Gateway
 metadata:
   name: gw-grafana
   labels:
-    {{ include "common.labels" . | nindent 4 }}
+    {{ include "kube-eng.labels" . | nindent 4 }}
 spec:
   selector:
     istio: ingressgateway
@@ -540,7 +540,7 @@ kind: Certificate
 metadata:
   name: crt-kiali
   labels:
-    {{ include "common.labels" . | nindent 4 }}
+    {{ include "kube-eng.labels" . | nindent 4 }}
 spec:
   secretName: crt-kiali
   privateKey:
@@ -561,7 +561,7 @@ kind: Gateway
 metadata:
   name: gw-kiali
   labels:
-    {{ include "common.labels" . | nindent 4 }}
+    {{ include "kube-eng.labels" . | nindent 4 }}
 spec:
   selector:
     app.kubernetes.io/name: edge

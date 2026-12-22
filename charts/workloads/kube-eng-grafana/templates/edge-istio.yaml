@@ -5,8 +5,7 @@ kind: VirtualService
 metadata:
   name: grafana-vsvc
   labels:
-    {{ include "common.labels" . | nindent 4 }}
-    app.kubernetes.io/name: grafana-vsvc
+    {{ include "kube-eng.labels" . | nindent 4 }}
 spec:
   hosts:
   - {{ .Values.fqdn }}
@@ -26,8 +25,7 @@ kind: DestinationRule
 metadata:
   name: grafana-dst
   labels:
-    {{ include "common.labels" . | nindent 4 }}
-    app.kubernetes.io/name: grafana-dst
+    {{ include "kube-eng.labels" . | nindent 4 }}
 spec:
   host: grafana-overrides.{{ .Release.Namespace }}.svc.cluster.local
   subsets:

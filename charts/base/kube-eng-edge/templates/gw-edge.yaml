@@ -7,7 +7,7 @@ metadata:
   annotations:
     cert-manager.io/cluster-issuer: ca-issuer
   labels:
-    {{ include "common.labels" . | nindent 4 }}
+    {{ include "kube-eng.labels" . | nindent 4 }}
   name: {{ .Values.cluster.edge.name }}
 spec:
   gatewayClassName: {{ .Values.gateway.classname }}

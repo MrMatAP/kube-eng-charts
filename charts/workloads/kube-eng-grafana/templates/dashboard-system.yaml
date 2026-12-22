@@ -4,7 +4,7 @@ kind: GrafanaFolder
 metadata:
   name: grafana-system-folder
   labels:
-    app.kubernetes.io/name: grafana-system-folder
+    {{ include "kube-eng.labels" . | nindent 4 }}
 spec:
   title: System
   allowCrossNamespaceImport: true
@@ -17,7 +17,7 @@ kind: GrafanaDashboard
 metadata:
   name: grafana-system-k8s
   labels:
-    app.kubernetes.io/name: grafana-system-k8s
+    {{ include "kube-eng.labels" . | nindent 4 }}
 spec:
   folderRef: grafana-system-folder
   datasources:
@@ -35,7 +35,7 @@ kind: GrafanaDashboard
 metadata:
   name: grafana-system-coredns
   labels:
-    app.kubernetes.io/name: grafana-system-coredns
+    {{ include "kube-eng.labels" . | nindent 4 }}
 spec:
   folderRef: grafana-system-folder
   datasources:
@@ -53,7 +53,7 @@ kind: GrafanaDashboard
 metadata:
   name: grafana-system-kube-state-metrics
   labels:
-    app.kubernetes.io/name: grafana-system-kube-state-metrics
+    {{ include "kube-eng.labels" . | nindent 4 }}
 spec:
   folderRef: grafana-system-folder
   datasources:

@@ -4,8 +4,7 @@ kind: GrafanaDatasource
 metadata:
   name: datasource-tempo
   labels:
-    {{ include "common.labels" . | nindent 4 }}
-    app.kubernetes.io/name: datasource-tempo
+    {{ include "kube-eng.labels" . | nindent 4 }}
 spec:
   instanceSelector:
     matchLabels:

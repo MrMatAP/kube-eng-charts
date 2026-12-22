@@ -5,7 +5,7 @@ apiVersion: v1
 kind: ServiceAccount
 metadata:
   labels:
-    {{ include "common.labels" . | nindent 4 }}
+    {{ include "kube-eng.labels" . | nindent 4 }}
     istio: egressgateway
     istio.io/rev: default
     operator.istio.io/component: EgressGateways
@@ -16,7 +16,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   labels:
-    {{ include "common.labels" . | nindent 4 }}
+    {{ include "kube-eng.labels" . | nindent 4 }}
     istio: egressgateway
     istio.io/dataplane-mode: none
     istio.io/rev: default
@@ -41,7 +41,7 @@ spec:
         prometheus.io/scrape: "true"
         sidecar.istio.io/inject: "false"
       labels:
-        {{ include "common.labels" . | nindent 6 }}
+        {{ include "kube-eng.labels" . | nindent 6 }}
         istio: egressgateway
         install.operator.istio.io/owning-resource: unknown
         istio.io/dataplane-mode: none
@@ -227,7 +227,7 @@ apiVersion: policy/v1
 kind: PodDisruptionBudget
 metadata:
   labels:
-    {{ include "common.labels" . | nindent 4 }}
+    {{ include "kube-eng.labels" . | nindent 4 }}
     install.operator.istio.io/owning-resource: unknown
     istio: egressgateway
     istio.io/rev: default
@@ -245,7 +245,7 @@ apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
 metadata:
   labels:
-    {{ include "common.labels" . | nindent 4 }}
+    {{ include "kube-eng.labels" . | nindent 4 }}
     install.operator.istio.io/owning-resource: unknown
     istio: egressgateway
     istio.io/rev: default
@@ -266,7 +266,7 @@ apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
 metadata:
   labels:
-    {{ include "common.labels" . | nindent 4 }}
+    {{ include "kube-eng.labels" . | nindent 4 }}
     install.operator.istio.io/owning-resource: unknown
     istio: egressgateway
     istio.io/rev: default
@@ -286,7 +286,7 @@ kind: Service
 metadata:
   annotations: {}
   labels:
-    {{ include "common.labels" . | nindent 4 }}
+    {{ include "kube-eng.labels" . | nindent 4 }}
     install.operator.istio.io/owning-resource: unknown
     istio: egressgateway
     istio.io/rev: default
