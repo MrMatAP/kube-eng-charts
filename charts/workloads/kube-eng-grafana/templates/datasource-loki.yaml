@@ -1,17 +1,18 @@
 {{- if .Values.integration.loki.enabled }}
-apiVersion: grafana.integreatly.org/v1beta1
-kind: GrafanaDatasource
+---
+apiVersion: v1
+kind: ConfigMap
 metadata:
   name: datasource-loki
   labels:
     {{ include "kube-eng.labels" . | nindent 4 }}
-spec:
-  instanceSelector:
-    matchLabels:
-      dashboards: "grafana"
-  datasource:
-    name: loki
-    type: loki
-    access: proxy
-    url: {{ .Values.integration.loki.url }}
+    grafana_datasource: "1"
+data:
+  loki.yaml: |-
+    apiVersion: 1
+    datasources:
+    - name: loki
+      type: loki
+      access: proxy
+      url: {{ .Values.integration.loki.url }}
 {{- end }}

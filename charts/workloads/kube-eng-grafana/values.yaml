@@ -11,34 +11,10 @@ cluster:
       ns: edge
       section: grafana
 
+# What the chart itself renders around Grafana
 integration:
-  adminUser: ~
-  adminPassword: ~
-  rootUrl: http://grafana.local
-  oauth:
-    clientId: ~
-    clientSecret: ~
-    authUrl: http://keycloak.cluster.k8s/realms/master/protocol/openid-connect/auth
-    tokenUrl: http://keycloak.cluster.k8s/realms/master/protocol/openid-connect/token
-    apiUrl: http://keycloak.cluster.k8s/realms/master/protocol/openid-connect/userinfo
-  database:
-    kind: sqlite3
-    host: pg
-    port: 5432
-    name: grafana
-    user: grafana
-    password: ~
-    ssl_mode: require
-  # Every datasource below follows the same shape: {enabled, url[, isDefault]}.
-  # stack_apply.yml sets `enabled` from the matching stack.<component>.enabled
-  # and `url` from that component's own query_url computed field, so a
-  # datasource only renders (see templates/datasource-*.yaml) when the thing
-  # it points at is actually installed. Standalone (no stack_apply.yml)
-  # renders here default to the component's own local install.
-  prometheus:
-    enabled: false
-    url: http://prometheus-operated.prometheus.svc.cluster.local:9090/
-    isDefault: false
+  # The datasources of the stores of the cluster, each of which renders only when it is enabled. They are ConfigMaps that
+  # the datasource sidecar of Grafana picks up
   mimir:
     enabled: false
     url: http://mimir-gateway.mimir.svc.cluster.local/prometheus
@@ -50,62 +26,124 @@ integration:
     enabled: false
     url: http://tempo.tempo.svc.cluster.local:3200
 
-operator:
-  replicas: 1
-  clusterDomain: cluster.local
-  isOpenShift: false
-  # This renders a ServiceMonitor CR, which requires the monitoring.coreos.com
-  # CRDs to already exist in the cluster -- install fails outright otherwise.
-  # Off by default so the chart renders standalone without assuming they're
-  # present; stack_apply.yml switches this on only when
-  # stack.prometheus.chart_enabled (the CRDs are always installed alongside
-  # that chart, see docs/adr/0005).
-  serviceMonitor:
+# The values of the grafana chart of https://grafana-community.github.io/helm-charts
+grafana:
+  fullnameOverride: grafana
+  testFramework:
     enabled: false
-    additionalLabels:
-      app.kubernetes.io/monitored-by: prometheus
-  dashboard:
-    enabled: true
-
-#  dashboards:
-#    default:
-#      k8s-dashboard:
-#        gnetId: 15661
-#        revision: 2
-#        datasource: Prometheus
-#      coredns-dashboard:
-#        gnetId: 15762
-#        revision: 20
-#        datasource: Prometheus
-#      istio-control-plane-dashboard:
-#        gnetId: 7645
-#        revision: 255
-#        datasource: Prometheus
-#      istio-mesh-dashboard:
-#        gnetId: 7639
-#        revision: 255
-#        datasource: Prometheus
-#      istio-performance-dashboard:
-#        gnetId: 11829
-#        revision: 255
-#        datasource: Prometheus
-#      istio-service-dashboard:
-#        gnetId: 7636
-#        revision: 255
-#        datasource: Prometheus
-#      istio-wasm-dashboard:
-#        gnetId: 13277
-#        revision: 212
-#        datasource: Prometheus
-#      istio-workload-dashboard:
-#        gnetId: 7630
-#        revision: 255
-#        datasource: Prometheus
-#      istio-ztunnel-dashboard:
-#        gnetId: 21306
-#        revision: 22
-#        datasource: Prometheus
-#      keycloak-metrics-dashboard:
-#        gnetId: 10441
-#        revision: 2
-#        datasource: Prometheus
+  # The chart downloads with -k by default, which skips the verification of the certificate of grafana.com
+  defaultCurlOptions: "-sLf"
+  # The Secrets that Grafana reads are made by whoever installs the chart, and none of their values is ever a value here:
+  #   grafana-admin  admin-user, admin-password
+  #   grafana-oauth  GF_AUTH_GENERIC_OAUTH_CLIENT_ID, GF_AUTH_GENERIC_OAUTH_CLIENT_SECRET
+  #   grafana-db     GF_DATABASE_PASSWORD
+  admin:
+    existingSecret: grafana-admin
+  envFromSecrets:
+  - name: grafana-oauth
+  - name: grafana-db
+  # The trust bundle of the cluster, which verifies the identity provider and the database
+  extraConfigmapMounts:
+  - name: ca-trust
+    mountPath: /opt/kube-eng
+    configMap: kube-eng-ca-trust
+    readOnly: true
+  # The state is in the database, so nothing needs a volume. For a standalone render without a database set
+  # grafana.ini.database.type to sqlite3 and persistence.enabled to true
+  persistence:
+    enabled: false
+  sidecar:
+    datasources:
+      enabled: true
+      label: grafana_datasource
+      labelValue: "1"
+      searchNamespace: ALL
+    dashboards:
+      enabled: true
+      label: grafana_dashboard
+      labelValue: "1"
+      searchNamespace: ALL
+      provider:
+        foldersFromFilesStructure: true
+  grafana.ini:
+    analytics:
+      reporting_enabled: false
+      check_for_updates: false
+    log:
+      mode: console
+    server:
+      root_url: https://grafana.cluster.k8s
+    database:
+      type: postgres
+      host: pg.cluster.k8s:5432
+      name: grafana
+      user: grafana
+      ssl_mode: verify-full
+      ca_cert_path: /opt/kube-eng/truststore.pem
+    auth:
+      disable_login_form: true
+    auth.generic_oauth:
+      enabled: true
+      name: "Kube Eng :: IdP"
+      tls_client_ca: /opt/kube-eng/truststore.pem
+      use_pkce: true
+      allow_sign_up: true
+      auth_url: https://idp.cluster.k8s/realms/Identity/protocol/openid-connect/auth
+      token_url: https://idp.cluster.k8s/realms/Identity/protocol/openid-connect/token
+      api_url: https://idp.cluster.k8s/realms/Identity/protocol/openid-connect/userinfo
+      scopes: openid email profile
+      email_attribute_path: email
+      login_attribute_path: username
+      name_attribute_path: full_name
+      role_attribute_path: "contains(roles, 'grafana-admin') && 'Admin' || contains(roles, 'grafana-editor') && 'Editor' || 'Viewer'"
+  # The dashboards of grafana.com, downloaded when Grafana starts, in the two folders System and Cilium. They were
+  # written for a datasource called Prometheus, which here is Mimir
+  dashboardProviders:
+    dashboardproviders.yaml:
+      apiVersion: 1
+      providers:
+      - name: system
+        folder: System
+        type: file
+        disableDeletion: false
+        allowUiUpdates: false
+        options:
+          path: /var/lib/grafana/dashboards/system
+      - name: cilium
+        folder: Cilium
+        type: file
+        disableDeletion: false
+        allowUiUpdates: false
+        options:
+          path: /var/lib/grafana/dashboards/cilium
+  dashboards:
+    system:
+      k8s:
+        gnetId: 15661
+        revision: 2
+        datasource: &mimir [{name: DS_PROMETHEUS, value: mimir}]
+      coredns:
+        gnetId: 14981
+        revision: 2
+        datasource: *mimir
+      kube-state-metrics:
+        gnetId: 16520
+        revision: 3
+        datasource: *mimir
+    cilium:
+      policy-verdicts:
+        gnetId: 18015
+        revision: 4
+        datasource: *mimir
+      agent-metrics:
+        gnetId: 15513
+        revision: 1
+        datasource: *mimir
+      operator-metrics:
+        gnetId: 14501
+        revision: 1
+        datasource: *mimir
+      hubble-metrics:
+        gnetId: 14502
+        revision: 1
+        datasource: *mimir

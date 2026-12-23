@@ -1,17 +1,18 @@
 {{- if .Values.integration.tempo.enabled }}
-apiVersion: grafana.integreatly.org/v1beta1
-kind: GrafanaDatasource
+---
+apiVersion: v1
+kind: ConfigMap
 metadata:
   name: datasource-tempo
   labels:
     {{ include "kube-eng.labels" . | nindent 4 }}
-spec:
-  instanceSelector:
-    matchLabels:
-      dashboards: "grafana"
-  datasource:
-    name: tempo
-    type: tempo
-    access: proxy
-    url: {{ .Values.integration.tempo.url }}
+    grafana_datasource: "1"
+data:
+  tempo.yaml: |-
+    apiVersion: 1
+    datasources:
+    - name: tempo
+      type: tempo
+      access: proxy
+      url: {{ .Values.integration.tempo.url }}
 {{- end }}

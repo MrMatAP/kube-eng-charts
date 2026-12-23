@@ -1,18 +1,21 @@
 {{- if .Values.integration.mimir.enabled }}
-apiVersion: grafana.integreatly.org/v1beta1
-kind: GrafanaDatasource
+---
+apiVersion: v1
+kind: ConfigMap
 metadata:
   name: datasource-mimir
   labels:
     {{ include "kube-eng.labels" . | nindent 4 }}
-spec:
-  instanceSelector:
-    matchLabels:
-      dashboards: "grafana"
-  datasource:
-    name: mimir
-    type: prometheus
-    access: proxy
-    url: {{ .Values.integration.mimir.url }}
-    isDefault: {{ .Values.integration.mimir.isDefault }}
+    grafana_datasource: "1"
+data:
+  mimir.yaml: |-
+    apiVersion: 1
+    datasources:
+    - name: mimir
+      type: prometheus
+      access: proxy
+      url: {{ .Values.integration.mimir.url }}
+      isDefault: {{ .Values.integration.mimir.isDefault }}
+      jsonData:
+        httpMethod: POST
 {{- end }}

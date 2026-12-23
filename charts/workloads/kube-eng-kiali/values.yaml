@@ -35,7 +35,7 @@ integration:
     url: http://prometheus.cluster.k8s:9090
   grafana:
     external_url: https://grafana.cluster.k8s
-    internal_url: http://grafana-service.grafana.svc.cluster.local:3000
+    internal_url: http://grafana.grafana.svc.cluster.local:80
     auth:
       type: bearer
       username: null
