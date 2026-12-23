@@ -166,7 +166,7 @@ data:
 
     prometheus.scrape "kubelet" {
       targets            = discovery.relabel.kubelet.output
-      forward_to         = [prometheus.remote_write.kube_eng_metrics.receiver]
+      forward_to         = [prometheus.relabel.reduce.receiver]
       job_name           = "kubelet"
       scrape_interval    = "30s"
       scheme             = "https"
@@ -179,7 +179,7 @@ data:
 
     prometheus.scrape "kubelet_cadvisor" {
       targets            = discovery.relabel.kubelet.output
-      forward_to         = [prometheus.remote_write.kube_eng_metrics.receiver]
+      forward_to         = [prometheus.relabel.reduce.receiver]
       job_name           = "kubelet"
       metrics_path       = "/metrics/cadvisor"
       scrape_interval    = "30s"
@@ -193,7 +193,7 @@ data:
 
     prometheus.scrape "kubelet_probes" {
       targets            = discovery.relabel.kubelet.output
-      forward_to         = [prometheus.remote_write.kube_eng_metrics.receiver]
+      forward_to         = [prometheus.relabel.reduce.receiver]
       job_name           = "kubelet"
       metrics_path       = "/metrics/probes"
       scrape_interval    = "30s"
@@ -232,7 +232,7 @@ data:
 
     prometheus.scrape "apiserver" {
       targets           = discovery.relabel.apiserver.output
-      forward_to        = [prometheus.remote_write.kube_eng_metrics.receiver]
+      forward_to        = [prometheus.relabel.reduce.receiver]
       job_name          = "apiserver"
       scheme            = "https"
       bearer_token_file = "/var/run/secrets/kubernetes.io/serviceaccount/token"
@@ -264,7 +264,7 @@ data:
 
     prometheus.scrape "coredns" {
       targets    = discovery.relabel.coredns.output
-      forward_to = [prometheus.remote_write.kube_eng_metrics.receiver]
+      forward_to = [prometheus.relabel.reduce.receiver]
       job_name   = "coredns"
     }
 
@@ -290,7 +290,7 @@ data:
 
     prometheus.scrape "kube_etcd" {
       targets      = discovery.relabel.kube_etcd.output
-      forward_to   = [prometheus.remote_write.kube_eng_metrics.receiver]
+      forward_to   = [prometheus.relabel.reduce.receiver]
       job_name     = "kube-etcd"
       metrics_path = "/metrics"
       scheme       = "http"
@@ -312,7 +312,7 @@ data:
 
     prometheus.scrape "kube_scheduler" {
       targets           = discovery.relabel.kube_scheduler.output
-      forward_to        = [prometheus.remote_write.kube_eng_metrics.receiver]
+      forward_to        = [prometheus.relabel.reduce.receiver]
       job_name          = "kube-scheduler"
       scheme            = "https"
       bearer_token_file = "/var/run/secrets/kubernetes.io/serviceaccount/token"
@@ -337,7 +337,7 @@ data:
 
     prometheus.scrape "kube_controller_manager" {
       targets           = discovery.relabel.kube_controller_manager.output
-      forward_to        = [prometheus.remote_write.kube_eng_metrics.receiver]
+      forward_to        = [prometheus.relabel.reduce.receiver]
       job_name          = "kube-controller-manager"
       scheme            = "https"
       bearer_token_file = "/var/run/secrets/kubernetes.io/serviceaccount/token"
@@ -362,7 +362,7 @@ data:
 
     prometheus.scrape "kube_proxy" {
       targets    = discovery.relabel.kube_proxy.output
-      forward_to = [prometheus.remote_write.kube_eng_metrics.receiver]
+      forward_to = [prometheus.relabel.reduce.receiver]
       job_name   = "kube-proxy"
     }
 
@@ -389,7 +389,7 @@ data:
 
     prometheus.scrape "kube_state_metrics" {
       targets    = discovery.relabel.kube_state_metrics.output
-      forward_to = [prometheus.remote_write.kube_eng_metrics.receiver]
+      forward_to = [prometheus.relabel.reduce.receiver]
       job_name   = "kube-state-metrics"
     }
 
@@ -414,7 +414,7 @@ data:
 
     prometheus.scrape "node_exporter" {
       targets    = discovery.relabel.node_exporter.output
-      forward_to = [prometheus.remote_write.kube_eng_metrics.receiver]
+      forward_to = [prometheus.relabel.reduce.receiver]
       job_name   = "node-exporter"
     }
 
@@ -448,7 +448,7 @@ data:
 
     prometheus.scrape "cert_manager" {
       targets         = discovery.relabel.cert_manager.output
-      forward_to      = [prometheus.remote_write.kube_eng_metrics.receiver]
+      forward_to      = [prometheus.relabel.reduce.receiver]
       job_name        = "cert-manager"
       scrape_interval = "10s"
     }
@@ -479,7 +479,7 @@ data:
 
     prometheus.scrape "cert_manager_webhook" {
       targets         = discovery.relabel.cert_manager_webhook.output
-      forward_to      = [prometheus.remote_write.kube_eng_metrics.receiver]
+      forward_to      = [prometheus.relabel.reduce.receiver]
       job_name        = "cert-manager-webhook"
       scrape_interval = "10s"
     }
@@ -513,7 +513,7 @@ data:
 
     prometheus.scrape "edge_gateway" {
       targets         = discovery.relabel.edge_gateway.output
-      forward_to      = [prometheus.remote_write.kube_eng_metrics.receiver]
+      forward_to      = [prometheus.relabel.reduce.receiver]
       job_name        = "edge-gateway"
       metrics_path    = "/stats/prometheus"
       scrape_interval = "10s"
@@ -541,7 +541,7 @@ data:
 
     prometheus.scrape "kiali" {
       targets         = discovery.relabel.kiali.output
-      forward_to      = [prometheus.remote_write.kube_eng_metrics.receiver]
+      forward_to      = [prometheus.relabel.reduce.receiver]
       job_name        = "kiali"
       scrape_interval = "10s"
     }
@@ -575,7 +575,7 @@ data:
 
     prometheus.scrape "loki" {
       targets         = discovery.relabel.loki.output
-      forward_to      = [prometheus.remote_write.kube_eng_metrics.receiver]
+      forward_to      = [prometheus.relabel.reduce.receiver]
       job_name        = "loki"
       scrape_interval = "10s"
     }
@@ -608,7 +608,7 @@ data:
 
     prometheus.scrape "loki_canary" {
       targets         = discovery.relabel.loki_canary.output
-      forward_to      = [prometheus.remote_write.kube_eng_metrics.receiver]
+      forward_to      = [prometheus.relabel.reduce.receiver]
       job_name        = "loki-canary"
       scrape_interval = "10s"
     }
@@ -637,13 +637,12 @@ data:
 
     prometheus.scrape "tempo" {
       targets    = discovery.relabel.tempo.output
-      forward_to = [prometheus.remote_write.kube_eng_metrics.receiver]
+      forward_to = [prometheus.relabel.reduce.receiver]
       job_name   = "tempo"
     }
 
-    // --- grafana-operator (vendored grafana-operator subchart's own
-    // templates/servicemonitor.yaml).
-    discovery.relabel "grafana_operator" {
+    // --- grafana (the Service of the grafana chart, which serves /metrics on its port service)
+    discovery.relabel "grafana" {
       targets = discovery.kubernetes.endpoints.targets
       rule {
         source_labels = ["__meta_kubernetes_namespace"]
@@ -652,21 +651,62 @@ data:
       }
       rule {
         source_labels = ["__meta_kubernetes_service_label_app_kubernetes_io_name"]
-        regex         = "grafana-operator"
+        regex         = "grafana"
         action        = "keep"
       }
       rule {
         source_labels = ["__meta_kubernetes_endpoint_port_name"]
-        regex         = "metrics"
+        regex         = "service"
         action        = "keep"
       }
     }
 
-    prometheus.scrape "grafana_operator" {
-      targets    = discovery.relabel.grafana_operator.output
-      forward_to = [prometheus.remote_write.kube_eng_metrics.receiver]
-      job_name   = "grafana-operator"
+    prometheus.scrape "grafana" {
+      targets    = discovery.relabel.grafana.output
+      forward_to = [prometheus.relabel.reduce.receiver]
+      job_name   = "grafana"
     }
+
+    // --- Reduce what is stored. Histogram buckets are most of the series, so the jobs in bucketJobs keep only the
+    // buckets in keepBuckets, and dropNames removes series nobody reads
+    prometheus.relabel "reduce" {
+      forward_to = [prometheus.remote_write.kube_eng_metrics.receiver]
+      rule {
+        source_labels = ["__name__"]
+        regex         = "{{ .Values.metrics.reduce.keepBuckets }}"
+        target_label  = "__keep_bucket"
+        replacement   = "1"
+      }
+      rule {
+        source_labels = ["job", "__name__", "__keep_bucket"]
+        separator     = ";"
+        regex         = "({{ .Values.metrics.reduce.bucketJobs }});.+_bucket;"
+        action        = "drop"
+      }
+      rule {
+        source_labels = ["__name__"]
+        regex         = "{{ .Values.metrics.reduce.dropNames }}"
+        action        = "drop"
+      }
+      rule {
+        regex  = "__keep_bucket"
+        action = "labeldrop"
+      }
+    }
+
+    {{- if .Values.metrics.hostTargets }}
+
+    // --- The node exporters of the hosts themselves, which run outside of the cluster
+    prometheus.scrape "host_node_exporter" {
+      targets = [
+        {{- range .Values.metrics.hostTargets }}
+        {"__address__" = "{{ . }}"},
+        {{- end }}
+      ]
+      forward_to = [prometheus.relabel.reduce.receiver]
+      job_name   = "node-exporter-host"
+    }
+    {{- end }}
 
     prometheus.remote_write "kube_eng_metrics" {
       endpoint {

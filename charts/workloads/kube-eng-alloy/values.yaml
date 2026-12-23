@@ -39,6 +39,14 @@ logging:
 metrics:
   enabled: false
   remoteWriteUrl: "http://mimir-gateway.mimir.svc.cluster.local/api/v1/push"
+  # The node exporters of the hosts, as host:port, which run outside of the cluster. Empty scrapes none
+  hostTargets: []
+  # What is not stored. Histogram buckets of the jobs in bucketJobs are dropped unless their name matches keepBuckets,
+  # and series that match dropNames are dropped everywhere. All three are regular expressions
+  reduce:
+    bucketJobs: apiserver|kubelet
+    keepBuckets: apiserver_request_duration_seconds_bucket|kubelet_runtime_operations_duration_seconds_bucket|kubelet_pod_start_duration_seconds_bucket
+    dropNames: kubernetes_feature_enabled|container_memory_failures_total|loki_request_message_bytes_bucket|loki_response_message_bytes_bucket
   # Namespaces/names of the things being scraped, so this doesn't hardcode
   # what's actually configurable elsewhere in the stack. stack_apply.yml
   # wires these from the matching stack.<x>.ns / cluster.<x> values.
