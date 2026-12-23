@@ -1,8 +1,15 @@
+{{- /*
+The Service of the kiali-server chart selects the pods by app.kubernetes.io/name and app.kubernetes.io/instance, which are
+the labels the waypoint pod gets from this Gateway. The Service would send half of its requests to the waypoint, which
+does not listen on the port of Kiali, so the waypoint is another instance
+*/ -}}
+{{- $labels := include "kube-eng.labels" . | fromYaml }}
+{{- $_ := set $labels "app.kubernetes.io/instance" (printf "wp-%s" .Release.Name) }}
 apiVersion: gateway.networking.k8s.io/v1
 kind: Gateway
 metadata:
   labels:
-    {{ include "kube-eng.labels" . | nindent 4 }}
+    {{- toYaml $labels | nindent 4 }}
   name: wp-kiali
 spec:
   gatewayClassName: istio-waypoint
