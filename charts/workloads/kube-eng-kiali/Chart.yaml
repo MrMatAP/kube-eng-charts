@@ -1,7 +1,7 @@
 apiVersion: v2
 name: kube-eng-kiali
 version: 0.0.0
-description: A Helm chart to install Kiali
+description: A Helm chart for Kiali within a kube-eng cluster
 type: application
 keywords:
 - kube-eng
@@ -15,6 +15,7 @@ maintainers:
   url: https://github.com/MrMatAP
 appVersion: "v2.36.1"
 annotations:
+  kube-eng.io/component: observability
   org.opencontainers.image.title: kube-eng-kiali
   org.opencontainers.image.description: A customised Helm chart wrapping Kiali in Kube-Eng clusters
   org.opencontainers.image.source: https://github.com/MrMatAP/kube-eng-charts
@@ -22,6 +23,6 @@ annotations:
   org.opencontainers.image.authors: "MrMat <imfeldma@gmail.com>"
   org.opencontainers.image.vendor: "The MrMat Organisation"
 dependencies:
-- name: kiali-operator
+- name: kiali-server
   version: 2.36.1
   repository: https://kiali.org/helm-charts

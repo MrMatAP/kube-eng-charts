@@ -26,9 +26,9 @@ grafana:
   license: Apache-2.0
   source: https://github.com/grafana-community/helm-charts
   note: The chart is published from the Apache-2.0 repository of the community Grafana Helm charts. The Grafana application is AGPL-3.0 and is not part of the chart.
-kiali-operator:
+kiali-server:
   license: Apache-2.0
-  source: https://github.com/kiali/kiali-operator
+  source: https://github.com/kiali/helm-charts
 kube-prometheus-stack:
   license: Apache-2.0
   source: https://github.com/prometheus-community/helm-charts

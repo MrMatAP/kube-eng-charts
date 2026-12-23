@@ -4,46 +4,64 @@
 cluster:
   name: cluster
   edge:
-    kind: traefik
+    kind: istio-gateway-api
     fqdn: kiali.cluster.k8s
     gateway:
       name: edge
       ns: edge
       section: kiali
 
-kiali-operator:
-  watchNamespace: kiali
-  allowAdHocNamespaces: false
-  cr:
-    create: false
-
-# Renders a ServiceMonitor CR (templates/sm-kiali.yml), which requires the
-# monitoring.coreos.com CRDs to already exist -- install fails outright
-# otherwise. Off by default so the chart renders standalone without
-# assuming they're present; stack_apply.yml switches this on only when
-# stack.prometheus.chart_enabled (see docs/adr/0005).
-serviceMonitor:
-  enabled: false
-
-integration:
-  keycloak:
-    client_id: null
-    issuer_uri: null
-  prometheus:
-    ns: prometheus
-    hostname: prometheus
-    url: http://prometheus.cluster.k8s:9090
-  grafana:
-    external_url: https://grafana.cluster.k8s
-    internal_url: http://grafana.grafana.svc.cluster.local:80
-    auth:
-      type: bearer
-      username: null
-      token: null
-  tempo:
-    external_url: https://tempo.cluster.k8s
-    internal_url: http://tempo.tempo.svc.cluster.local:3200
-    collector_url: tempo.tempo.svc.cluster.local:4317
-
-# To authenticate to Grafana, create a service account, set type to 'bearer' and specify the token.
-# alternatively, set token to 'basic' and specify username and password
+# The values of the kiali-server chart of https://kiali.org/helm-charts, which is the chart of Kiali without the
+# operator and without a custom resource. The Secrets that Kiali reads are made by whoever installs the chart, and none
+# of their values is ever a value here:
+#   kiali          oidc-secret, the client secret of the identity provider (the Secret of deployment.secret_name)
+#   kiali-grafana  token, the token of a Grafana service account
+# A private CA of the identity provider goes into the ConfigMap kiali-cabundle under the key additional-ca-bundle.pem
+kiali-server:
+  istio_namespace: istio-system
+  auth:
+    strategy: openid
+    openid:
+      client_id: null
+      issuer_uri: null
+      # Whoever can log in can use Kiali fully
+      disable_rbac: true
+      scopes:
+      - openid
+      - profile
+      - email
+      username_claim: name
+  deployment:
+    instance_name: kiali
+    replicas: 1
+    network_policy:
+      enabled: false
+  server:
+    web_schema: https
+    web_fqdn: kiali.cluster.k8s
+    web_port: "443"
+    observability:
+      tracing:
+        enabled: true
+        collector_url: tempo.tempo.svc.cluster.local:4317
+        otel:
+          protocol: grpc
+          tls_enabled: false
+  external_services:
+    istio:
+      istio_api_enabled: true
+    # Any Prometheus-compatible API, by default the one of Mimir
+    prometheus:
+      url: http://mimir-gateway.mimir.svc.cluster.local/prometheus
+    grafana:
+      enabled: true
+      external_url: https://grafana.cluster.k8s
+      internal_url: http://grafana.grafana.svc.cluster.local:80
+      auth:
+        type: bearer
+        token: secret:kiali-grafana:token
+    tracing:
+      enabled: true
+      internal_url: http://tempo.tempo.svc.cluster.local:3200
+      use_grpc: false
+      provider: tempo
