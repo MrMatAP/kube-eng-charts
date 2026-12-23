@@ -13,11 +13,12 @@ spec:
     sectionName: {{ .Values.cluster.edge.gateway.section }}  # The HTTPS listener
   hostnames:
   - {{ .Values.cluster.edge.fqdn }}
+  # Only the push path is reachable from outside the cluster, not the query API
   rules:
   - matches:
     - path:
         type: PathPrefix
-        value: /
+        value: /api/v1/push
     backendRefs:
     - name: mimir-gateway
       port: 80

@@ -16,6 +16,9 @@ data:
     loki.write "kube_eng_loki" {
       endpoint {
         url = "{{ .Values.logging.lokiUrl }}"
+        tls_config {
+          ca_file = "/opt/kube-eng/ca/truststore.pem"
+        }
       }
     }
 
@@ -668,6 +671,9 @@ data:
     prometheus.remote_write "kube_eng_metrics" {
       endpoint {
         url = "{{ .Values.metrics.remoteWriteUrl }}"
+        tls_config {
+          ca_file = "/opt/kube-eng/ca/truststore.pem"
+        }
       }
       external_labels = {
         cluster = "{{ .Values.cluster.name }}",

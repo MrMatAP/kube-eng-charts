@@ -61,8 +61,19 @@ alloy:
     enableReporting: false
     mounts:
       varlog: false
+      extra:
+      - name: ca-trust
+        mountPath: /opt/kube-eng/ca
+        readOnly: true
   controller:
     type: 'deployment'
+    # The cluster CA trust bundle, expected as a ConfigMap in the release namespace with the PEM-encoded CA
+    # certificates under truststore.pem. Alloy trusts it when it pushes to Loki and Mimir over HTTPS
+    volumes:
+      extra:
+      - name: ca-trust
+        configMap:
+          name: kube-eng-ca-trust
     replicas: 1
     podLabels:
       app: alloy

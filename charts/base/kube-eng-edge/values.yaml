@@ -14,24 +14,38 @@ stack:
   prometheus:
     enabled: false
     fqdn: prometheus.cluster.k8s
+    # Source networks that may reach the host name of this stack. Empty allows every source
+    allowedSources: []
   alloy:
     enabled: false
     fqdn: alloy.cluster.k8s
+    # Source networks that may reach the host name of this stack. Empty allows every source
+    allowedSources: []
   loki:
     enabled: false
     fqdn: loki.cluster.k8s
+    # Source networks that may reach the host name of this stack. Empty allows every source
+    allowedSources: []
   mimir:
     enabled: false
     fqdn: mimir.cluster.k8s
+    # Source networks that may reach the host name of this stack. Empty allows every source
+    allowedSources: []
   tempo:
     enabled: false
     fqdn: tempo.cluster.k8s
+    # Source networks that may reach the host name of this stack. Empty allows every source
+    allowedSources: []
   grafana:
     enabled: false
     fqdn: grafana.cluster.k8s
+    # Source networks that may reach the host name of this stack. Empty allows every source
+    allowedSources: []
   kiali:
     enabled: false
     fqdn: kiali.cluster.k8s
+    # Source networks that may reach the host name of this stack. Empty allows every source
+    allowedSources: []
 
 traefik:
   enabled: false

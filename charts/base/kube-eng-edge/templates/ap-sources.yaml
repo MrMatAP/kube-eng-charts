@@ -1,0 +1,31 @@
+{{- if eq .Values.cluster.edge.kind "istio-gateway-api" }}
+{{- range $name, $stack := .Values.stack }}
+{{- if and $stack.enabled $stack.allowedSources }}
+---
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: ap-sources-{{ $name }}
+  labels:
+    {{ include "kube-eng.labels" $ | nindent 4 }}
+spec:
+  targetRefs:
+  - group: gateway.networking.k8s.io
+    kind: Gateway
+    name: {{ $.Values.cluster.edge.name }}
+  # A DENY policy only concerns the host name of the stack, an ALLOW policy would deny every other host of the gateway
+  action: DENY
+  rules:
+  - from:
+    - source:
+        notIpBlocks:
+        {{- range $stack.allowedSources }}
+        - {{ . | quote }}
+        {{- end }}
+    to:
+    - operation:
+        hosts:
+        - {{ $stack.fqdn | quote }}
+{{- end }}
+{{- end }}
+{{- end }}
