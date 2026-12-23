@@ -121,14 +121,17 @@ grafana:
           path: /var/lib/grafana/dashboards/cilium
   dashboards:
     system:
+      # The datasource of this dashboard is called DS__VICTORIAMETRICS-PROD-ALL, not DS_PROMETHEUS like the others, and
+      # a name that is not replaced leaves every panel with a datasource that does not exist
       k8s:
         gnetId: 15661
         revision: 2
-        datasource: &mimir [{name: DS_PROMETHEUS, value: mimir}]
+        datasource: [{name: DS__VICTORIAMETRICS-PROD-ALL, value: mimir}]
       coredns:
         gnetId: 14981
         revision: 2
-        datasource: *mimir
+        # The others of this folder use this name, so the anchor sits on the first of them
+        datasource: &mimir [{name: DS_PROMETHEUS, value: mimir}]
       kube-state-metrics:
         gnetId: 16520
         revision: 3
