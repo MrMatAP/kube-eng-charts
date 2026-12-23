@@ -40,6 +40,8 @@ kiali-server:
     web_schema: https
     web_fqdn: kiali.cluster.k8s
     web_port: "443"
+    # Kiali answers at the root of its host name, not under /kiali
+    web_root: /
     observability:
       tracing:
         enabled: true
@@ -53,6 +55,8 @@ kiali-server:
     # Any Prometheus-compatible API, by default the one of Mimir
     prometheus:
       url: http://mimir-gateway.mimir.svc.cluster.local/prometheus
+      # Mimir has no /-/healthy, which Kiali asks by default, so it asks for /ready of the gateway
+      health_check_url: http://mimir-gateway.mimir.svc.cluster.local/ready
     grafana:
       enabled: true
       external_url: https://grafana.cluster.k8s
