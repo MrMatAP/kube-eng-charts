@@ -97,7 +97,8 @@ grafana:
       name_attribute_path: full_name
       role_attribute_path: "contains(roles, 'grafana-admin') && 'Admin' || contains(roles, 'grafana-editor') && 'Editor' || 'Viewer'"
   # The dashboards of grafana.com, downloaded when Grafana starts, in the two folders System and Cilium. They were
-  # written for a datasource called Prometheus, which here is Mimir
+  # written for a datasource called Prometheus, which here is Mimir. The operator dashboard is not here, because the
+  # Cilium chart ships it as a ConfigMap with the same UID, which the sidecar picks up
   dashboardProviders:
     dashboardproviders.yaml:
       apiVersion: 1
@@ -137,10 +138,6 @@ grafana:
         datasource: *mimir
       agent-metrics:
         gnetId: 15513
-        revision: 1
-        datasource: *mimir
-      operator-metrics:
-        gnetId: 14501
         revision: 1
         datasource: *mimir
       hubble-metrics:
