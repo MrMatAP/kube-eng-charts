@@ -1,0 +1,16 @@
+{{- /*
+The overview of CPU and memory by component of the stack, picked up by the dashboard sidecar and put into the folder
+Stack. It reads the datasource variable, so it follows whatever Prometheus-compatible datasource the cluster has
+*/ -}}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: dashboard-stack-resources
+  labels:
+    {{ include "kube-eng.labels" . | nindent 4 }}
+    grafana_dashboard: "1"
+  annotations:
+    grafana_folder: Stack
+data:
+  stack-resources.json: |-
+    {{- .Files.Get "dashboards/stack-resources.json" | nindent 4 }}

@@ -63,6 +63,8 @@ grafana:
       label: grafana_dashboard
       labelValue: "1"
       searchNamespace: ALL
+      # The folder of a dashboard ConfigMap is named in this annotation of it
+      folderAnnotation: grafana_folder
       provider:
         foldersFromFilesStructure: true
   grafana.ini:
