@@ -519,6 +519,54 @@ data:
       scrape_interval = "10s"
     }
 
+    // --- The waypoint proxies of the mesh, which report the requests of the workloads they front (reporter=waypoint)
+    discovery.relabel "waypoints" {
+      targets = discovery.kubernetes.metrics_pods.targets
+      rule {
+        source_labels = ["__meta_kubernetes_pod_label_gateway_networking_k8s_io_gateway_class_name"]
+        regex         = "istio-waypoint"
+        action        = "keep"
+      }
+      rule {
+        source_labels = ["__meta_kubernetes_pod_container_port_name"]
+        regex         = "metrics"
+        action        = "keep"
+      }
+    }
+
+    prometheus.scrape "waypoints" {
+      targets      = discovery.relabel.waypoints.output
+      forward_to   = [prometheus.relabel.reduce.receiver]
+      job_name     = "waypoint"
+      metrics_path = "/stats/prometheus"
+    }
+
+    // --- The ztunnels of the mesh, which report the TCP traffic between the workloads
+    discovery.relabel "ztunnel" {
+      targets = discovery.kubernetes.metrics_pods.targets
+      rule {
+        source_labels = ["__meta_kubernetes_namespace"]
+        regex         = "{{ .Values.metrics.targets.istioNs }}"
+        action        = "keep"
+      }
+      rule {
+        source_labels = ["__meta_kubernetes_pod_label_app"]
+        regex         = "ztunnel"
+        action        = "keep"
+      }
+      rule {
+        source_labels = ["__meta_kubernetes_pod_container_port_name"]
+        regex         = "ztunnel-stats"
+        action        = "keep"
+      }
+    }
+
+    prometheus.scrape "ztunnel" {
+      targets    = discovery.relabel.ztunnel.output
+      forward_to = [prometheus.relabel.reduce.receiver]
+      job_name   = "ztunnel"
+    }
+
     // --- Kiali (sm-kiali.yml).
     discovery.relabel "kiali" {
       targets = discovery.kubernetes.endpoints.targets

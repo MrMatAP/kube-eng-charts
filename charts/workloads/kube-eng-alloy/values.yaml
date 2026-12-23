@@ -54,6 +54,7 @@ metrics:
     prometheusNs: prometheus
     certManagerNs: cert-manager
     edgeNs: edge
+    istioNs: istio-system
     edgeGatewayName: gw-edge
     kialiNs: kiali
     lokiNs: loki
