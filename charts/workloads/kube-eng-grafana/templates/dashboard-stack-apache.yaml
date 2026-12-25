@@ -1,0 +1,16 @@
+{{- /*
+The dashboard of the Apache servers, picked up by the dashboard sidecar and put into the folder Stack. It follows the
+metrics of the Apache exporter that Alloy runs (job apache) and reads the datasource variable
+*/ -}}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: dashboard-stack-apache
+  labels:
+    {{ include "kube-eng.labels" . | nindent 4 }}
+    grafana_dashboard: "1"
+  annotations:
+    grafana_folder: Stack
+data:
+  stack-apache.json: |-
+    {{- .Files.Get "dashboards/stack-apache.json" | nindent 4 }}

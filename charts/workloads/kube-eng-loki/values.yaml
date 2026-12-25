@@ -5,6 +5,9 @@ cluster:
   edge:
     kind: traefik
     fqdn: loki.cluster.k8s
+    # Also route the OTLP path of the logs (/otlp/v1/logs) from the edge, next to the push path. There is no
+    # authentication on either
+    otlp: false
     gateway:
       name: edge
       ns: edge

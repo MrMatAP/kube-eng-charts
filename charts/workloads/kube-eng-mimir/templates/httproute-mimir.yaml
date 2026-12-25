@@ -19,6 +19,11 @@ spec:
     - path:
         type: PathPrefix
         value: /api/v1/push
+    {{- if .Values.cluster.edge.otlp }}
+    - path:
+        type: Exact
+        value: /otlp/v1/metrics
+    {{- end }}
     backendRefs:
     - name: mimir-gateway
       port: 80

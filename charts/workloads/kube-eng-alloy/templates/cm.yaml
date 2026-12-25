@@ -767,6 +767,50 @@ data:
       job_name   = "node-exporter-host"
     }
     {{- end }}
+    {{- range .Values.metrics.postgresTargets }}
+    {{- $id := .name | replace "-" "_" | replace "." "_" }}
+
+    // --- The PostgreSQL server {{ .name }}, which runs outside of the cluster. The password comes from the environment
+    prometheus.exporter.postgres "{{ $id }}" {
+      data_source_names = [string.format("postgresql://%s:%s@{{ .host }}:{{ .port | default 5432 }}/postgres?sslmode={{ .sslmode | default "verify-full" }}", "{{ .user }}", sys.env("ALLOY_POSTGRES_PASSWORD"))]
+    }
+
+    discovery.relabel "postgres_{{ $id }}" {
+      targets = prometheus.exporter.postgres.{{ $id }}.targets
+      rule {
+        target_label = "instance"
+        replacement  = "{{ .name }}"
+      }
+    }
+
+    prometheus.scrape "postgres_{{ $id }}" {
+      targets    = discovery.relabel.postgres_{{ $id }}.output
+      forward_to = [prometheus.relabel.reduce.receiver]
+      job_name   = "postgres"
+    }
+    {{- end }}
+    {{- range .Values.metrics.apacheTargets }}
+    {{- $id := .name | replace "-" "_" | replace "." "_" }}
+
+    // --- The status page of the Apache server {{ .name }}, which runs outside of the cluster
+    prometheus.exporter.apache "{{ $id }}" {
+      scrape_uri = "{{ .scrapeUri }}"
+    }
+
+    discovery.relabel "apache_{{ $id }}" {
+      targets = prometheus.exporter.apache.{{ $id }}.targets
+      rule {
+        target_label = "instance"
+        replacement  = "{{ .name }}"
+      }
+    }
+
+    prometheus.scrape "apache_{{ $id }}" {
+      targets    = discovery.relabel.apache_{{ $id }}.output
+      forward_to = [prometheus.relabel.reduce.receiver]
+      job_name   = "apache"
+    }
+    {{- end }}
 
     prometheus.remote_write "kube_eng_metrics" {
       endpoint {

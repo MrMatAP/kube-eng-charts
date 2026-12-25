@@ -41,6 +41,13 @@ metrics:
   remoteWriteUrl: "http://mimir-gateway.mimir.svc.cluster.local/api/v1/push"
   # The node exporters of the hosts, as host:port, which run outside of the cluster. Empty scrapes none
   hostTargets: []
+  # The PostgreSQL servers outside of the cluster, each a dict of name (the instance label), host, port (5432),
+  # sslmode (verify-full) and user. They share one password, which Alloy reads from the key password of the Secret
+  # alloy-postgres in its namespace (the Secret is not part of this chart). Empty scrapes none
+  postgresTargets: []
+  # The Apache servers outside of the cluster, each a dict of name (the instance label) and scrapeUri, the URL of its
+  # status page in machine readable form, such as http://host:8081/server-status?auto. Empty scrapes none
+  apacheTargets: []
   # What is not stored. Histogram buckets of the jobs in bucketJobs are dropped unless their name matches keepBuckets,
   # and series that match dropNames are dropped everywhere. All three are regular expressions
   reduce:
@@ -65,6 +72,14 @@ metrics:
 
 alloy:
   alloy:
+    # The password of the PostgreSQL servers in metrics.postgresTargets. The Secret may be absent without targets
+    extraEnv:
+    - name: ALLOY_POSTGRES_PASSWORD
+      valueFrom:
+        secretKeyRef:
+          name: alloy-postgres
+          key: password
+          optional: true
     configMap:
       create: false
       name: alloy

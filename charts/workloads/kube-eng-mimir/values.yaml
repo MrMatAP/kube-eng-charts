@@ -6,6 +6,9 @@ cluster:
   edge:
     kind: istio-gateway-api
     fqdn: mimir.cluster.k8s
+    # Also route the OTLP path of the metrics (/otlp/v1/metrics) from the edge, next to the push path. There is no
+    # authentication on either
+    otlp: false
     gateway:
       name: edge
       ns: edge
