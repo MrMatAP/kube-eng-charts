@@ -64,6 +64,19 @@ kiali-server:
       auth:
         type: bearer
         token: secret:kiali-grafana:token
+      # Kiali 2 shows no link to Grafana without these, and finds each dashboard by its title
+      dashboards:
+      - name: Istio Service Dashboard
+        variables:
+          namespace: var-namespace
+          service: var-service
+      - name: Istio Workload Dashboard
+        variables:
+          namespace: var-namespace
+          workload: var-workload
+      - name: Istio Mesh Dashboard
+      - name: Istio Control Plane Dashboard
+      - name: Istio Performance Dashboard
     tracing:
       enabled: true
       internal_url: http://tempo.tempo.svc.cluster.local:3200
