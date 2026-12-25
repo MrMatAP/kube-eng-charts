@@ -15,6 +15,7 @@ spec:
     - operation:
         ports:
         - "3100"
+{{- if .Values.authorizationPolicy.prometheus }}
   - from:
     - source:
         principals:
@@ -24,11 +25,14 @@ spec:
           ports:
             - "3100"
             - "3500"
+{{- end }}
   - from:
     - source:
         principals:
         - cluster.local/ns/loki/sa/loki
+{{- if .Values.loki.lokiCanary.enabled }}
         - cluster.local/ns/loki/sa/loki-canary
+{{- end }}
     to:
       - operation:
           ports:
@@ -40,12 +44,18 @@ spec:
   - group: ""
     kind: Service
     name: loki
+{{- if .Values.loki.lokiCanary.enabled }}
   - group: ""
     kind: Service
     name: loki-canary
+{{- end }}
+{{- if .Values.loki.chunksCache.enabled }}
   - group: ""
     kind: Service
     name: loki-chunks-cache
+{{- end }}
+{{- if .Values.loki.resultsCache.enabled }}
   - group: ""
     kind: Service
     name: loki-results-cache
+{{- end }}

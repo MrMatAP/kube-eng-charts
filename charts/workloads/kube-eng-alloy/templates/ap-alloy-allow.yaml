@@ -11,7 +11,9 @@ spec:
     - source:
         principals:
         - cluster.local/ns/edge/sa/gw-edge-istio
-        - cluster.local/ns/prometheus/sa/prometheus-prometheus
+{{- if .Values.authorizationPolicy.prometheus }}
+        - cluster.local/ns/{{ .Values.metrics.targets.prometheusNs }}/sa/prometheus-prometheus
+{{- end }}
     to:
     - operation:
         ports:

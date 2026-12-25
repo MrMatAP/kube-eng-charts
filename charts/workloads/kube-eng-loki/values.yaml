@@ -15,6 +15,11 @@ cluster:
 # otherwise. Off by default so the chart renders standalone without
 # assuming they're present; stack_apply.yml switches this on only when
 # stack.prometheus.chart_enabled (see docs/adr/0005).
+# The kube-eng-prometheus chart scrapes through its own service account, which these policies let through. Without
+# that chart the namespace and the account do not exist and Kiali reports the policy as invalid.
+authorizationPolicy:
+  prometheus: true
+
 serviceMonitor:
   enabled: false
 

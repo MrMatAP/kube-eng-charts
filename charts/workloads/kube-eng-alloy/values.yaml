@@ -97,3 +97,8 @@ alloy:
     enabled: false
     additionalLabels:
       app.kubernetes.io/monitored-by: prometheus
+
+# The kube-eng-prometheus chart scrapes through its own service account, which these policies let through. Without
+# that chart the namespace and the account do not exist and Kiali reports the policy as invalid.
+authorizationPolicy:
+  prometheus: true
