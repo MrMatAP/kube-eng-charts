@@ -50,6 +50,8 @@ metrics:
   # Namespaces/names of the things being scraped, so this doesn't hardcode
   # what's actually configurable elsewhere in the stack. stack_apply.yml
   # wires these from the matching stack.<x>.ns / cluster.<x> values.
+  # Report the series of the waypoints as reporter=destination, as the dashboards of Istio expect it
+  waypointAsDestination: false
   targets:
     prometheusNs: prometheus
     certManagerNs: cert-manager

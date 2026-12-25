@@ -743,6 +743,15 @@ data:
         regex  = "__keep_bucket"
         action = "labeldrop"
       }
+      {{- if .Values.metrics.waypointAsDestination }}
+      // The dashboards of Istio and the metrics of Kiali ask for the destination of a request, which a waypoint is
+      rule {
+        source_labels = ["reporter"]
+        regex         = "waypoint"
+        target_label  = "reporter"
+        replacement   = "destination"
+      }
+      {{- end }}
     }
 
     {{- if .Values.metrics.hostTargets }}
