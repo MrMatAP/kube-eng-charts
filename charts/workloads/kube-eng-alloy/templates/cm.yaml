@@ -538,6 +538,8 @@ data:
       targets      = discovery.relabel.waypoints.output
       forward_to   = [prometheus.relabel.reduce.receiver]
       job_name     = "waypoint"
+      // Kiali takes rates over about a minute, which needs more than one sample in that window
+      scrape_interval = "15s"
       metrics_path = "/stats/prometheus"
     }
 
@@ -565,6 +567,7 @@ data:
       targets    = discovery.relabel.ztunnel.output
       forward_to = [prometheus.relabel.reduce.receiver]
       job_name   = "ztunnel"
+      scrape_interval = "15s"
     }
 
     // --- Kiali (sm-kiali.yml).
