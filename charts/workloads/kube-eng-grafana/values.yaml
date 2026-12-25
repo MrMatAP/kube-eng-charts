@@ -119,6 +119,13 @@ grafana:
         allowUiUpdates: false
         options:
           path: /var/lib/grafana/dashboards/cilium
+      - name: istio
+        folder: Istio
+        type: file
+        disableDeletion: false
+        allowUiUpdates: false
+        options:
+          path: /var/lib/grafana/dashboards/istio
   dashboards:
     system:
       # The datasource of this dashboard is called DS__VICTORIAMETRICS-PROD-ALL, not DS_PROMETHEUS like the others, and
@@ -148,4 +155,26 @@ grafana:
       hubble-metrics:
         gnetId: 14502
         revision: 1
+        datasource: *mimir
+    # Kiali links to these by their titles
+    istio:
+      mesh:
+        gnetId: 7639
+        revision: 353
+        datasource: *mimir
+      service:
+        gnetId: 7636
+        revision: 352
+        datasource: *mimir
+      workload:
+        gnetId: 7630
+        revision: 353
+        datasource: *mimir
+      control-plane:
+        gnetId: 7645
+        revision: 352
+        datasource: *mimir
+      performance:
+        gnetId: 11829
+        revision: 352
         datasource: *mimir
