@@ -772,7 +772,7 @@ data:
 
     // --- The PostgreSQL server {{ .name }}, which runs outside of the cluster. The password comes from the environment
     prometheus.exporter.postgres "{{ $id }}" {
-      data_source_names = [string.format("postgresql://%s:%s@{{ .host }}:{{ .port | default 5432 }}/postgres?sslmode={{ .sslmode | default "verify-full" }}", "{{ .user }}", sys.env("ALLOY_POSTGRES_PASSWORD"))]
+      data_source_names = [string.format("postgresql://%s:%s@{{ .host }}:{{ .port | default 5432 }}/postgres?sslmode={{ .sslmode | default "verify-full" }}&sslrootcert=/opt/kube-eng/ca/truststore.pem", "{{ .user }}", sys.env("ALLOY_POSTGRES_PASSWORD"))]
     }
 
     discovery.relabel "postgres_{{ $id }}" {
