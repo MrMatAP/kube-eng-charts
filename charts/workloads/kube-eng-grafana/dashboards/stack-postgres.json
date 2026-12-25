@@ -2481,13 +2481,6 @@
           "intervalFactor": 1,
           "legendFormat": "buffers_clean",
           "refId": "E"
-        },
-        {
-          "expr": "irate(pg_stat_bgwriter_buffers_alloc_total{instance=\"$instance\"}[5m])",
-          "format": "time_series",
-          "intervalFactor": 1,
-          "legendFormat": "alloc",
-          "refId": "Z"
         }
       ],
       "thresholds": [],
